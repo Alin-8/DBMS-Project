@@ -1,0 +1,38 @@
+
+-- Step 1: Create Tables
+CREATE TABLE Events (
+    EventID INT AUTO_INCREMENT PRIMARY KEY,
+    EventName VARCHAR(100) NOT NULL,
+    EventDate DATE NOT NULL,
+    Location VARCHAR(100),
+    Organizer VARCHAR(100)
+);
+
+CREATE TABLE Participants (
+    ParticipantID INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Phone VARCHAR(15),
+    EventID INT,
+    FOREIGN KEY (EventID) REFERENCES Events(EventID) ON DELETE CASCADE
+);
+
+-- Step 2: Insert Sample Data
+INSERT INTO Events (EventName, EventDate, Location, Organizer)
+VALUES 
+('Tech Conference', '2025-04-15', 'New York', 'Tech Corp'),
+('Music Festival', '2025-06-20', 'Los Angeles', 'Live Nation'),
+('Startup Meetup', '2025-03-30', 'San Francisco', 'Startup Hub');
+
+INSERT INTO Participants (Name, Email, Phone, EventID)
+VALUES
+('Alice Johnson', 'alice@example.com', '1234567890', 1),
+('Bob Smith', 'bob@example.com', '0987654321', 2),
+('Charlie Brown', 'charlie@example.com', '1122334455', 1);
+
+-- Step 3: Retrieve Data
+SELECT * FROM Events;
+SELECT * FROM Participants;
+SELECT Events.EventName, Participants.Name, Participants.Email 
+FROM Participants 
+JOIN Events ON Participants.EventID = Events.EventID;
